@@ -62,13 +62,23 @@
       <div class="latest-grid">
         <div class="latest-row">
           <span class="latest-name">agentlab</span>
-          <span class="latest-date">2026-10-04</span>
-          <span class="latest-desc">Big teaching pass. Every page is now collapsible panes; "How this agent is built" and "How the guardrails work" play step by step with Replay/Next and a countdown, and each unlocks a short quiz worth points. The run console types out the agent's thoughts and tool calls, with the trace on a second tab. From student feedback: the uptime checker got a new attack where the server talks the agent into scanning the internal network and reading cloud credentials, and a new guardrail G8 that checks a tool's arguments before the call is ever dispatched. Also a "see the code" page for every agent and a load-test fix so 200 users really do fail the latency SLO</span>
+          <span class="latest-date">2026-12-03</span>
+          <span class="latest-desc">Some students could not open the lab at all, most likely because their network blocks pages.dev addresses. So there is now a second copy on GitHub Pages for anyone who hits that, the fonts are served from the site itself instead of from Google, and the sample attack commands in the tutorial text were swapped for harmless placeholders so a filter has less to object to. Earlier, in October: the guardrails page opens in its own tab, shows the code that wraps untrusted tool output, and its back link returns you to the agent you were defending</span>
         </div>
         <div class="latest-row">
           <span class="latest-name">landing</span>
-          <span class="latest-date">2026-09-29</span>
-          <span class="latest-desc">This portfolio page — added a card for agentlab, the new agentic-AI teaching lab. Earlier: brought this list back in line with what each project has actually been doing, added a card for itinmap, and renamed downbeat to onbeat. It also now holds a small desktop launcher that opens the other projects with one click and keeps a log of what each button did</span>
+          <span class="latest-date">2026-12-03</span>
+          <span class="latest-desc">This portfolio page — caught up with two months of work elsewhere: agentlab's mirror link, hock's new running-coach side, and a first mention of awesome_interviews. It also holds a small desktop launcher that opens the other projects with one click and keeps a log of what each button did</span>
+        </div>
+        <div class="latest-row">
+          <span class="latest-name">awesome_interviews</span>
+          <span class="latest-date">2026-11-29</span>
+          <span class="latest-desc">New project, not on GitHub yet. Code-review interview questions: the candidate reads code that an AI was asked to fix, says what is good and what is still wrong, predicts what the demo will print, then runs it. Ten questions so far in TypeScript and C, covering race conditions, injection and memory-safety bugs, with the fixed code and interviewer notes kept in a separate folder</span>
+        </div>
+        <div class="latest-row">
+          <span class="latest-name">hock</span>
+          <span class="latest-date">2026-11-27</span>
+          <span class="latest-desc">Grew a second half called Stride: a running-coach app for people, built on the same idea of reading movement from phone video. It finds the runner's body points on the device, detects each step from the side, front or back, and ends every clip with a session report: cadence, step timing, left/right asymmetry and knee drive. It runs in the emulator, not yet on a real phone, and none of the numbers have been checked against ground truth. The dog side is paused until a dog is filmed</span>
         </div>
         <div class="latest-row">
           <span class="latest-name">onbeat</span>
@@ -109,11 +119,6 @@
           <span class="latest-name">video-saliency</span>
           <span class="latest-date">2026-08-26</span>
           <span class="latest-desc">Moved its desktop launcher out to the landing project. Before that: a web page for browsing and playing the video library, a check that files are backed up to Drive, and export of cut lists to video editors</span>
-        </div>
-        <div class="latest-row">
-          <span class="latest-name">hock</span>
-          <span class="latest-date">2026-08-22</span>
-          <span class="latest-desc">Measuring how a dog moves from phone video: the Android app tracks the dog's body points live on a Galaxy S25 Ultra and now saves each session's video and tracking data. The analysis side found that accuracy depends on the nose and tail-base points, not the paws</span>
         </div>
         <div class="latest-row">
           <span class="latest-name">moneycompass</span>
@@ -1592,7 +1597,7 @@
         </div>
         <div class="card-body">
           <h2 class="card-title">hock</h2>
-          <p class="card-tag">Android + Python · on-device canine pose · gait asymmetry</p>
+          <p class="card-tag">Android + Python · on-device pose · canine gait · running coach</p>
           <p class="card-desc">
             Canine gait measurement in two decoupled halves that meet at one file
             format. An Android capture app — Kotlin/Compose + CameraX, RTMPose-m
@@ -1608,6 +1613,10 @@
             nose and tail root, to about 6 px — while 120 px of paw jitter leaves the
             result unchanged: the paws are only a clock, and a clock is forgiving.
             Fully offline: no <code>INTERNET</code> permission is declared, by design.
+            Since November it also holds <code>stride/</code>, the same idea pointed
+            at human runners: a Kotlin Multiplatform player app with on-device pose,
+            per-view step detection and a session report of cadence, step timing,
+            asymmetry and knee drive. Emulator only so far, and no ground truth yet.
           </p>
           <div class="card-info">
             <span class="card-info-label">path</span><code>~/code/2026/hock</code>
@@ -1617,7 +1626,7 @@
       </article>
 
       <!-- agentlab -->
-      <article class="card card--agentlab" data-fallback-date="2026-10-04">
+      <article class="card card--agentlab" data-fallback-date="2026-12-03">
         <div class="card-cover" aria-hidden="true">
           <svg class="card-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
             <defs>
@@ -1670,20 +1679,21 @@
             least-privilege to argument checks in the harness. Animated
             walkthroughs with quizzes, a typing run console with a trace tab, a
             "see the code" page per agent, and a load test to ship it.
-            Deployed on Cloudflare Pages; a 20-minute demo script is in the repo.
+            Deployed on Cloudflare Pages, with a GitHub Pages mirror for networks
+            that block pages.dev.
           </p>
           <div class="card-info">
             <span class="card-info-label">path</span><code>~/code/2026/agentlab</code>
             <span class="card-info-label">run</span><code>open site/index.html</code>
           </div>
           <div class="card-actions">
-            <a class="btn btn--primary" href="https://github.com/LampOfSocrates/agentic-ai-lab" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.4-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-              Repo
-            </a>
             <a class="btn btn--primary btn--accent" href="https://agentic-ai-lab.pages.dev" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               Live
+            </a>
+            <a class="btn btn--ghost" href="https://lampofsocrates.github.io/agent-lab/" target="_blank" rel="noopener" title="Same site on GitHub Pages, for networks that block pages.dev">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Mirror
             </a>
           </div>
         </div>
