@@ -129,6 +129,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
     existing.textContent = message;
   }
 
+  // Private projects carry no data-repo: date them from the HTML so "Recent"
+  // sorting places them properly.
+  document.querySelectorAll(".card[data-fallback-date]:not([data-repo])").forEach(function (card) {
+    var ts = new Date(card.getAttribute("data-fallback-date")).getTime();
+    if (!isNaN(ts)) markTime(card, ts);
+  });
+
   cards.forEach(function (card) {
     var repo = card.getAttribute("data-repo");
     // Show a placeholder so layout doesn't jump on slow networks

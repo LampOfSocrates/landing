@@ -48,7 +48,7 @@ Edit only the `CHANGED` and `NEW` rows, plus the `landing` row, inside `<section
 
 For each changed project, check its card: description, links, run command and port, and `data-fallback-date`. Open any live URL you add or keep (`curl -s -o /dev/null -w "%{http_code}"`) and remove buttons that are dead.
 
-Add a card only once a project has a git repo with a commit and is worth showing; until then a row is enough. A new card needs an `icons/<name>.svg`, a `card--<name>` style, and the project count in the hero and in `LATEST.md`. Set `data-repo` only for public repos.
+Add a card only once a project has a git repo with a commit and is worth showing; until then a row is enough. A new card needs an `icons/<name>.svg`, a `card--<name>` style, and the project count in the hero and in `LATEST.md`. Set `data-repo` and a Repo button only for public repos; for private ones `data-fallback-date` alone decides the sort order, so keep it current.
 
 ## 4. Check
 
