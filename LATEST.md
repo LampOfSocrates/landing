@@ -10,16 +10,17 @@ shortcut on the Desktop). Deployed by GitHub Pages from `main` (root) at https:/
 - Project card grid (24 cards) with sort (Recent/Name) and view (Cards/List) toggles
 - Live "Updated X ago · N commits" badges per card via GitHub API, with localStorage caching and stale-while-revalidate fallback
 - Dark/light theme toggle, persisted
-- Hand-authored "Latest activity" summary grid at the top, refreshed periodically from each project's own status
+- "Latest activity" grid at the top: what each project is, what changed, what's next; refreshed with the `/update-landing` skill
 - `app/` desktop launcher: one section per project (vsal media browser/data table, fingod, landing, vsal cli) with a timestamped log panel underneath recording every button press and its outcome
 
 ## Recently tried
+- 2026-12-17: New repo skill `/update-landing` (`.claude/skills/update-landing/`: SKILL.md plus a read-only `scan.py`, with `--check` for the page) and its first run. Activity rows now have up to three parts: what it is, what changed, Next. Updated fingod, agentlab, awesome_interviews and video-saliency; added rows, no cards, for second-wind (no git) and vrtower (no commits). Cards: fingod description and port (47816); agentlab points at agentic-ai-lab.org.uk and loses its Mirror button (404). Still 24 cards. Left out on purpose: EEEM030-sound, sound, vrtower-unity.
 - 2026-12-03: Caught up with siblings. agentlab: activity row to 12-03, card gains a Mirror button (lampofsocrates.github.io/agent-lab) and loses its Repo button, which pointed at the private repo; fallback date 12-03. hock: row and card now cover `stride/` (human running coach), worded without the demo/licence detail. awesome_interviews: activity row only, no card (not a git repo yet). Left out on purpose: EEEM030-sound (coursework, private) and sound (a lecture recording, not a project). Still 24 cards. Committed and pushed.
 - 2026-10-04: agentlab activity row and card refreshed from its LATEST.md (collapsible panes, animated walkthroughs + quizzes, typing console with trace tab, uptime "probe internal" attack + G8 argument policy, see-the-code per agent, load-test latency fix); fallback date 10-04. Committed and pushed.
 - 2026-09-29: Added agentlab card (`.card--agentlab`, `icons/agentlab.svg`, no `data-repo` because private; Live button to agentic-ai-lab.pages.dev), activity row, count 23 -> 24. Committed and pushed.
 - 2026-09-20: itinmap got its first commit and a private GitHub repo, then a card here (`.card--itinmap`, `icons/itinmap.svg`, no `data-repo` because private); activity row moved to 09-20; project count 22 -> 23. Committed and pushed landing, including `app/` (launcher), which had been untracked since 08-26.
-- 2026-09-20: Second audit pass, same day. No folders added or deleted since the first. Grid: fingod row moved 09-18 -> 09-20 (month of work pushed; 3 test failures open), added propertyguru and xai-starter rows. All 21 repos with a remote are fully pushed.
 
 ## Next
-- The "Latest activity" grid is still hand-authored per update; could script it to regenerate from each repo's LATEST.md instead (inferred — no such tooling exists yet).
-- `propertyguru` and `llmeval` cards carry a `data-repo` for GitHub repos that don't exist, so their badge fetch 404s. No remote: llmeval (local git only); propertyguru (no git). hock, onbeat, itinmap and agentlab are pushed but private, so they stay without `data-repo`.
+- Cards without `data-repo` (hock, agentlab, itinmap, onbeat) always sort last under Recent, because `script.js` only dates cards that have one.
+- Repo buttons on the private projects (fingod, xai-starter, propertyguru, video-saliency) lead visitors to a 404.
+- `llmeval` has a `data-repo` but no GitHub repo (local git only), so its badge fetch 404s. hock, onbeat, itinmap and agentlab are private, so they stay without `data-repo`.
